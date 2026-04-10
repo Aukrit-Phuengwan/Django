@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ t.checkout_title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4 text-center">
+            <h3 class="mb-4" style="color:#5a4a6a;"><i class="fas fa-credit-card me-2"></i>{{ t.checkout_title }}</h3>
+            <div class="mb-3 text-start">
+                {% for item in items %}
+                <div class="d-flex justify-content-between border-bottom py-2">
+                    <span>{{ item.product.name }} x {{ item.quantity }}</span>
+                    <span class="fw-bold">{{ item.get_total|floatformat:2 }} ฿</span>
+                </div>
+                {% endfor %}
+                <div class="d-flex justify-content-between py-2">
+                    <strong>{{ t.cart_total }}</strong>
+                    <strong class="text-price fs-4">{{ total|floatformat:2 }} ฿</strong>
+                </div>
+            </div>
+            <hr>
+            <h5 class="mb-3">{{ t.checkout_scan }}</h5>
+            <div class="mb-3">
+                <img src="data:image/png;base64,{{ qr_code }}" alt="QR Code" style="max-width: 250px;">
+            </div>
+            <p class="text-muted"><small>{{ t.checkout_note }}</small></p>
+            <form method="post" action="{% url 'confirm_payment' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-pastel-pink btn-lg w-100">
+                    <i class="fas fa-check-circle me-1"></i>{{ t.checkout_confirm }}
+                </button>
+            </form>
+            <a href="{% url 'cart_view' %}" class="btn btn-outline-secondary mt-2">{{ t.checkout_back }}</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

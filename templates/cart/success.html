@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ t.success_title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-5 text-center">
+            <i class="fas fa-check-circle fa-4x mb-3" style="color:#a8c8a8;"></i>
+            <h3 style="color:#5a8a5a;">{{ t.success_title }}</h3>
+            <p class="text-muted">{{ t.success_order }} #{{ order.pk }}</p>
+            <p>{{ t.success_amount }}: <strong class="text-price">{{ order.total_price|floatformat:2 }} ฿</strong></p>
+            <p class="text-muted"><small>{{ t.success_thanks }}</small></p>
+            <div class="d-flex gap-2 justify-content-center mt-3">
+                <a href="{% url 'order_detail' order.pk %}" class="btn btn-pastel"><i class="fas fa-truck me-1"></i>{{ t.order_view }}</a>
+                <a href="{% url 'home' %}" class="btn btn-outline-secondary"><i class="fas fa-home me-1"></i>{{ t.success_home }}</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

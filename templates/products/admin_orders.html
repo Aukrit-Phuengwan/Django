@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ t.admin_orders_title }}{% endblock %}
+
+{% block navbar %}
+<nav class="navbar navbar-expand-lg mb-4 navbar-admin">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'admin_dashboard' %}">
+            <i class="fas fa-shield-alt me-2"></i>GlowUp Admin
+        </a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="{% url 'admin_dashboard' %}"><i class="fas fa-cog me-1"></i>{{ t.nav_manage }}</a>
+            <a class="nav-link" href="{% url 'admin_orders' %}"><i class="fas fa-clipboard-list me-1"></i>{{ t.nav_admin_orders }}</a>
+            <a class="nav-link" href="{% url 'home' %}"><i class="fas fa-store me-1"></i>{{ t.nav_view_shop }}</a>
+            <a class="nav-link" href="{% url 'logout' %}"><i class="fas fa-sign-out-alt me-1"></i>{{ t.nav_logout }}</a>
+            <div class="lang-switch d-flex align-items-center ms-2">
+                <a href="{% url 'switch_language' 'th' %}" class="{% if lang == 'th' %}active{% endif %}" style="color:#3a5a3a;">TH</a>
+                <span style="color:#3a5a3a;">|</span>
+                <a href="{% url 'switch_language' 'en' %}" class="{% if lang == 'en' %}active{% endif %}" style="color:#3a5a3a;">EN</a>
+            </div>
+        </div>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="fas fa-clipboard-list me-2"></i>{{ t.admin_orders_title }}</h2>
+
+<!-- Filter -->
+<div class="search-box">
+    <form method="get">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label fw-bold">{{ t.order_status }}</label>
+                <select name="status" class="form-select">
+                    <option value="">{{ t.all_status }}</option>
+                    {% for value, label in status_choices %}
+                    <option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>
+                        {% if value == 'paid' %}{{ t.status_paid }}
+                        {% elif value == 'preparing' %}{{ t.status_preparing }}
+                        {% elif value == 'shipped' %}{{ t.status_shipped }}
+                        {% elif value == 'delivered' %}{{ t.status_delivered }}
+                        {% endif %}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-pastel w-100"><i class="fas fa-filter me-1"></i>{{ t.btn_search }}</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<p>{{ t.found_items }} <strong>{{ orders|length }}</strong> {{ t.items_unit }}</p>
+
+{% if orders %}
+<div class="table-responsive">
+    <table class="table table-hover bg-white rounded">
+        <thead>
+            <tr>
+                <th>{{ t.order_id }}</th>
+                <th>{{ t.admin_customer }}</th>
+                <th>{{ t.order_items }}</th>
+                <th>{{ t.order_total }}</th>
+                <th>{{ t.order_date }}</th>
+                <th>{{ t.order_status }}</th>
+                <th>{{ t.order_tracking }}</th>
+                <th>{{ t.admin_update_status }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td><strong>#{{ order.pk }}</strong></td>
+                <td>{{ order.user.username }}</td>
+                <td>
+                    {% for item in order.items.all %}
+                    <small>{{ item.product.name }} x{{ item.quantity }}</small><br>
+                    {% endfor %}
+                </td>
+                <td class="text-price">{{ order.total_price|floatformat:2 }} ฿</td>
+                <td><small>{{ order.created_at|date:"d/m/Y H:i" }}</small></td>
+                <td>
+                    <span class="badge
+                        {% if order.status == 'paid' %}bg-warning text-dark
+                        {% elif order.status == 'preparing' %}bg-info
+                        {% elif order.status == 'shipped' %}bg-primary
+                        {% elif order.status == 'delivered' %}bg-success
+                        {% endif %}">
+                        {% if order.status == 'paid' %}{{ t.status_paid }}
+                        {% elif order.status == 'preparing' %}{{ t.status_preparing }}
+                        {% elif order.status == 'shipped' %}{{ t.status_shipped }}
+                        {% elif order.status == 'delivered' %}{{ t.status_delivered }}
+                        {% endif %}
+                    </span>
+                </td>
+                <td><small>{{ order.tracking_number|default:"-" }}</small></td>
+                <td>
+                    <form method="post" action="{% url 'admin_order_update' order.pk %}" class="d-flex flex-column gap-1">
+                        {% csrf_token %}
+                        <select name="status" class="form-select form-select-sm">
+                            {% for value, label in status_choices %}
+                            <option value="{{ value }}" {% if order.status == value %}selected{% endif %}>
+                                {% if value == 'paid' %}{{ t.status_paid }}
+                                {% elif value == 'preparing' %}{{ t.status_preparing }}
+                                {% elif value == 'shipped' %}{{ t.status_shipped }}
+                                {% elif value == 'delivered' %}{{ t.status_delivered }}
+                                {% endif %}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <input type="text" name="tracking_number" class="form-control form-control-sm" placeholder="{{ t.admin_tracking_placeholder }}" value="{{ order.tracking_number }}">
+                        <button type="submit" class="btn btn-sm btn-pastel"><i class="fas fa-save me-1"></i>{{ t.btn_update }}</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="text-center py-5 text-muted"><p>{{ t.no_orders }}</p></div>
+{% endif %}
+{% endblock %}

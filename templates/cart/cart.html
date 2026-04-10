@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ t.cart_title }}{% endblock %}
+
+{% block content %}
+<h2 class="mb-4" style="color:#5a4a6a;"><i class="fas fa-shopping-cart me-2"></i>{{ t.cart_title }}</h2>
+
+{% if messages %}
+{% for msg in messages %}
+<div class="alert alert-{{ msg.tags }} alert-dismissible fade show">
+    {{ msg }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{% endfor %}
+{% endif %}
+
+{% if items %}
+<div class="table-responsive">
+    <table class="table bg-white rounded">
+        <thead>
+            <tr>
+                <th>{{ t.cart_product }}</th>
+                <th>{{ t.cart_price_each }}</th>
+                <th style="width:160px">{{ t.cart_quantity }}</th>
+                <th>{{ t.cart_remaining }}</th>
+                <th>{{ t.cart_total_item }}</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>
+                    <div class="d-flex align-items-center">
+                        {% if item.product.image %}
+                        <img src="{{ item.product.image.url }}" width="50" height="50" style="object-fit:cover; border-radius:8px;" class="me-2">
+                        {% endif %}
+                        <div>
+                            <strong>{{ item.product.name }}</strong><br>
+                            <small class="text-muted">{{ item.product.brand }}</small>
+                        </div>
+                    </div>
+                </td>
+                <td>{{ item.product.price|floatformat:2 }} ฿</td>
+                <td>
+                    <form method="post" action="{% url 'update_cart' item.pk %}" class="d-flex">
+                        {% csrf_token %}
+                        <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}" class="form-control form-control-sm" style="width:70px">
+                        <button type="submit" class="btn btn-sm btn-outline-secondary ms-1"><i class="fas fa-sync-alt"></i></button>
+                    </form>
+                </td>
+                <td><small class="text-muted">{{ item.product.stock }} {{ t.stock_unit }}</small></td>
+                <td class="fw-bold text-price">{{ item.get_total|floatformat:2 }} ฿</td>
+                <td>
+                    <form method="post" action="{% url 'remove_from_cart' item.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<div class="text-end">
+    <h4>{{ t.cart_total }}: <span class="text-price">{{ total|floatformat:2 }} ฿</span></h4>
+    <a href="{% url 'shop_products' %}" class="btn btn-outline-secondary me-2"><i class="fas fa-arrow-left me-1"></i>{{ t.cart_continue }}</a>
+    <a href="{% url 'checkout' %}" class="btn btn-pastel-pink"><i class="fas fa-credit-card me-1"></i>{{ t.cart_checkout }}</a>
+</div>
+{% else %}
+<div class="text-center py-5 text-muted">
+    <i class="fas fa-shopping-cart fa-3x mb-3"></i>
+    <p>{{ t.cart_empty }}</p>
+    <a href="{% url 'shop_products' %}" class="btn btn-pastel">{{ t.cart_go_shop }}</a>
+</div>
+{% endif %}
+{% endblock %}

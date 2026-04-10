@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ t.home_title }}{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center mb-5">
+    <h1 class="fw-bold mb-3" style="color:#5a4a6a;">
+        <i class="fas fa-spa me-2"></i>{{ t.home_title }}
+    </h1>
+    <p class="fs-5 mb-4" style="color:#7a6a8a;">{{ t.home_subtitle }}</p>
+    <a href="{% url 'shop_products' %}" class="btn btn-pastel-pink btn-lg px-5">
+        <i class="fas fa-shopping-bag me-2"></i>{{ t.home_shop_now }}
+    </a>
+</div>
+
+<h3 class="mb-4 text-center" style="color:#5a4a6a;"><i class="fas fa-fire me-2" style="color:#e8a0a0;"></i>{{ t.home_promo_title }}</h3>
+<div class="row mb-5">
+    <div class="col-md-4 mb-3">
+        <div class="card promo-card text-center p-4 h-100" style="background: linear-gradient(135deg, #f8e8ee, #f0d8e8);">
+            <i class="fas fa-percent fa-3x mb-3" style="color:#c88a9a;"></i>
+            <h5>{{ t.home_promo1_title }}</h5>
+            <p class="text-muted">{{ t.home_promo1_desc }}</p>
+            <a href="{% url 'shop_products' %}?category=skincare" class="btn btn-pastel-pink btn-sm">{{ t.home_view_products }}</a>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card promo-card text-center p-4 h-100" style="background: linear-gradient(135deg, #e8e0f8, #d8d0f0);">
+            <i class="fas fa-gift fa-3x mb-3" style="color:#9a8ab8;"></i>
+            <h5>{{ t.home_promo2_title }}</h5>
+            <p class="text-muted">{{ t.home_promo2_desc }}</p>
+            <a href="{% url 'shop_products' %}?category=makeup" class="btn btn-pastel btn-sm">{{ t.home_view_products }}</a>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card promo-card text-center p-4 h-100" style="background: linear-gradient(135deg, #e0f0e8, #d0e8d8);">
+            <i class="fas fa-truck fa-3x mb-3" style="color:#7aaa8a;"></i>
+            <h5>{{ t.home_promo3_title }}</h5>
+            <p class="text-muted">{{ t.home_promo3_desc }}</p>
+            <a href="{% url 'shop_products' %}" class="btn btn-pastel btn-sm">{{ t.home_shop_now_btn }}</a>
+        </div>
+    </div>
+</div>
+
+<h3 class="mb-4 text-center" style="color:#5a4a6a;"><i class="fas fa-star me-2" style="color:#e8c880;"></i>{{ t.home_featured }}</h3>
+<div class="row mb-4">
+    {% for p in featured_products %}
+    <div class="col-md-3 col-sm-6 mb-4">
+        <div class="card h-100">
+            {% if p.image %}
+            <img src="{{ p.image.url }}" class="product-img" alt="{{ p.name }}">
+            {% else %}
+            <div class="product-img-placeholder"><i class="fas fa-box-open"></i></div>
+            {% endif %}
+            <div class="card-body text-center">
+                <h6 class="fw-bold">{{ p.name }}</h6>
+                <small class="text-muted">{{ p.brand }}</small>
+                <h5 class="text-price mt-2">{{ p.price|floatformat:2 }} ฿</h5>
+            </div>
+            <div class="card-footer bg-white border-0 text-center pb-3">
+                <a href="{% url 'shop_products' %}" class="btn btn-pastel-pink btn-sm">{{ t.home_view_detail }}</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="card p-4 mb-4" style="background: linear-gradient(135deg, #f8f0e8, #f0e8f8);">
+    <h3 class="text-center mb-4" style="color:#5a4a6a;">{{ t.home_why_title }}</h3>
+    <div class="row text-center">
+        <div class="col-md-3 mb-3">
+            <i class="fas fa-check-circle fa-2x mb-2" style="color:#a8c8a8;"></i>
+            <h6>{{ t.home_why1_title }}</h6>
+            <small class="text-muted">{{ t.home_why1_desc }}</small>
+        </div>
+        <div class="col-md-3 mb-3">
+            <i class="fas fa-shipping-fast fa-2x mb-2" style="color:#a8b8d8;"></i>
+            <h6>{{ t.home_why2_title }}</h6>
+            <small class="text-muted">{{ t.home_why2_desc }}</small>
+        </div>
+        <div class="col-md-3 mb-3">
+            <i class="fas fa-undo fa-2x mb-2" style="color:#d8b8c8;"></i>
+            <h6>{{ t.home_why3_title }}</h6>
+            <small class="text-muted">{{ t.home_why3_desc }}</small>
+        </div>
+        <div class="col-md-3 mb-3">
+            <i class="fas fa-headset fa-2x mb-2" style="color:#c8c0a8;"></i>
+            <h6>{{ t.home_why4_title }}</h6>
+            <small class="text-muted">{{ t.home_why4_desc }}</small>
+        </div>
+    </div>
+</div>
+{% endblock %}

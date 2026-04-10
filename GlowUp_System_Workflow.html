@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlowUp Cosmetics — System Workflow (A3)</title>
+<link href="fa/all.min.css" rel="stylesheet">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&family=Sarabun:wght@300;400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* A3 = 297mm × 420mm  (landscape: 420mm × 297mm) — we use PORTRAIT */
+  @page {
+    size: 297mm 420mm;
+    margin: 0;
+  }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: #e8e0d8;
+    display: flex; justify-content: center;
+    padding: 20px;
+  }
+
+  .poster {
+    width: 297mm;
+    min-height: 420mm;
+    background: #ffffff;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.12);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ====== TOP BANNER ====== */
+  .top-banner {
+    background: linear-gradient(135deg, #7c3aed, #9333ea, #a855f7);
+    padding: 36px 48px 30px;
+    position: relative;
+    overflow: hidden;
+  }
+  .top-banner::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .top-banner::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 7px;
+    background: linear-gradient(90deg, #f472b6, #fb923c, #facc15, #4ade80, #38bdf8, #a78bfa);
+  }
+  .top-banner .brand-row {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 14px;
+  }
+  .top-banner .brand-row i { font-size: 32px; color: rgba(255,255,255,0.8); }
+  .top-banner .brand-row span {
+    font-family: 'Prompt'; font-size: 16px; font-weight: 600;
+    color: rgba(255,255,255,0.7); letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .top-banner h1 {
+    font-family: 'Prompt'; font-size: 62px; font-weight: 900;
+    color: white; line-height: 1;
+    letter-spacing: -1px;
+  }
+  .top-banner h1 .highlight { color: #fbbf24; }
+  .top-banner .sub {
+    font-family: 'Prompt'; font-size: 20px; font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    margin-top: 6px; letter-spacing: 1px;
+  }
+
+  /* ====== STATS BAR ====== */
+  .stats-bar {
+    background: #fef9f0;
+    padding: 26px 48px;
+    border-bottom: 2px solid #f0e6d6;
+  }
+  .stats-bar .intro {
+    font-size: 16px; color: #78716c; margin-bottom: 16px; font-weight: 500;
+  }
+  .stats-bar .intro strong { color: #44403c; }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .stat-item {
+    text-align: center;
+    padding: 18px 10px;
+    border-radius: 16px;
+    background: white;
+    border: 1.5px solid #e7e5e4;
+  }
+  .stat-icon { font-size: 34px; margin-bottom: 8px; }
+  .stat-number {
+    font-family: 'Prompt'; font-weight: 900;
+    font-size: 40px; line-height: 1.1;
+  }
+  .stat-label {
+    font-size: 14px; color: #78716c; font-weight: 500;
+    margin-top: 4px; line-height: 1.35;
+  }
+
+  /* ====== FLOW SECTION ====== */
+  .flow-section {
+    padding: 32px 48px 24px;
+  }
+  .flow-section-title {
+    font-family: 'Prompt'; font-size: 24px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 3.5px solid;
+  }
+  .flow-section-title.customer { color: #7c3aed; border-color: #7c3aed; }
+  .flow-section-title.admin { color: #059669; border-color: #059669; }
+  .flow-section-title i { font-size: 24px; }
+
+  /* Flow Grid */
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .flow-card {
+    padding: 0 18px 24px;
+    text-align: center;
+    position: relative;
+  }
+  .flow-card:not(:last-child)::after {
+    content: '\f054';
+    font-family: 'Font Awesome 6 Free'; font-weight: 900;
+    position: absolute;
+    right: -10px; top: 40px;
+    font-size: 16px; color: #d6d3d1;
+    z-index: 2;
+  }
+  .flow-icon-wrap {
+    width: 76px; height: 76px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; color: white;
+    position: relative;
+  }
+  .flow-icon-wrap .num-badge {
+    position: absolute; top: -4px; right: -4px;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: #1c1917; color: white;
+    font-family: 'Prompt'; font-size: 13px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    border: 2.5px solid white;
+  }
+  .flow-card h4 {
+    font-family: 'Prompt'; font-size: 17px; font-weight: 700;
+    margin-bottom: 8px; color: #1c1917;
+  }
+  .flow-card p {
+    font-size: 14px; color: #78716c; line-height: 1.55;
+  }
+  .flow-card .mini-screen {
+    width: 100%; margin-top: 12px;
+    border-radius: 10px; overflow: hidden;
+    border: 1.5px solid #e7e5e4;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+  }
+  .flow-card .mini-screen img { width: 100%; display: block; }
+
+  /* Colors */
+  .bg-purple { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+  .bg-blue { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .bg-green { background: linear-gradient(135deg, #10b981, #059669); }
+  .bg-orange { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .bg-pink { background: linear-gradient(135deg, #ec4899, #db2777); }
+  .bg-teal { background: linear-gradient(135deg, #14b8a6, #0d9488); }
+  .bg-red { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .bg-emerald { background: linear-gradient(135deg, #10b981, #059669); }
+  .bg-amber { background: linear-gradient(135deg, #f59e0b, #d97706); }
+
+  /* ====== STATUS STRIP ====== */
+  .status-strip {
+    background: #fef3c7;
+    padding: 20px 48px;
+    display: flex; align-items: center; gap: 12px;
+    flex-wrap: wrap;
+  }
+  .status-strip .strip-label {
+    font-family: 'Prompt'; font-size: 15px; font-weight: 700;
+    color: #92400e;
+    display: flex; align-items: center; gap: 8px;
+    margin-right: 6px;
+  }
+  .status-strip .strip-label i { font-size: 18px; }
+  .status-pill {
+    padding: 6px 16px; border-radius: 20px;
+    font-size: 14px; font-weight: 700; color: white;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .status-pill i { font-size: 12px; }
+  .status-pill.s1 { background: #16a34a; }
+  .status-pill.s2 { background: #d97706; }
+  .status-pill.s3 { background: #2563eb; }
+  .status-pill.s4 { background: #7c3aed; }
+  .strip-arrow { color: #d6d3d1; font-size: 14px; }
+
+  /* ====== HIGHLIGHT BAND ====== */
+  .highlight-band {
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
+    padding: 26px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px; color: white;
+  }
+  .highlight-band .hl-block {
+    display: flex; align-items: center; gap: 18px;
+  }
+  .highlight-band .hl-icon {
+    width: 64px; height: 64px; border-radius: 16px;
+    background: rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; flex-shrink: 0;
+  }
+  .highlight-band .hl-text .big {
+    font-family: 'Prompt'; font-size: 34px; font-weight: 900; line-height: 1.1;
+  }
+  .highlight-band .hl-text .desc {
+    font-size: 15px; opacity: 0.8; margin-top: 3px;
+  }
+
+  /* ====== FEATURES BOTTOM ====== */
+  .features-bottom {
+    background: #f0fdf4;
+    padding: 26px 48px;
+    border-top: 3.5px solid #bbf7d0;
+  }
+  .features-bottom h3 {
+    font-family: 'Prompt'; font-size: 20px; font-weight: 800;
+    color: #166534; text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .features-bottom h3 i { font-size: 20px; color: #16a34a; }
+  .features-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 28px;
+  }
+  .feat-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 15px; color: #334155; line-height: 1.5;
+  }
+  .feat-item i { color: #16a34a; font-size: 14px; margin-top: 4px; flex-shrink: 0; }
+
+  /* ====== FOOTER ====== */
+  .poster-footer {
+    background: #1c1917;
+    padding: 20px 48px;
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .poster-footer .tech-tags {
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .poster-footer .tech-tag {
+    padding: 5px 14px; border-radius: 6px;
+    font-size: 13px; font-weight: 600;
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.5);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .poster-footer .tech-tag i { font-size: 14px; }
+  .poster-footer .credit {
+    font-size: 13px; color: rgba(255,255,255,0.3);
+  }
+
+  /* ====== PRINT ====== */
+  @media print {
+    body { padding: 0; background: white; }
+    .poster { box-shadow: none; width: 297mm; min-height: 420mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="poster">
+
+  <!-- ===== TOP BANNER ===== -->
+  <div class="top-banner">
+    <div class="brand-row">
+      <i class="fas fa-spa"></i>
+      <span>GlowUp Cosmetics &mdash; E-Commerce Platform</span>
+    </div>
+    <h1>SYSTEM<br><span class="highlight">WORKFLOW</span></h1>
+    <div class="sub">กระบวนการทำงานของระบบสั่งซื้อเครื่องสำอางออนไลน์</div>
+  </div>
+
+  <!-- ===== STATS BAR ===== -->
+  <div class="stats-bar">
+    <div class="intro">ระบบ <strong>GlowUp Cosmetics</strong> พัฒนาด้วย Django (MVT Architecture) รองรับ 2 ภาษา ครบทุกขั้นตอนการซื้อขายออนไลน์</div>
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-icon" style="color:#7c3aed;"><i class="fas fa-users"></i></div>
+        <div class="stat-number" style="color:#7c3aed;">2</div>
+        <div class="stat-label">ระดับผู้ใช้งาน<br>(Customer / Admin)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon" style="color:#2563eb;"><i class="fas fa-globe"></i></div>
+        <div class="stat-number" style="color:#2563eb;">2</div>
+        <div class="stat-label">ภาษา<br>(TH / EN)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon" style="color:#059669;"><i class="fas fa-cubes"></i></div>
+        <div class="stat-number" style="color:#059669;">3</div>
+        <div class="stat-label">แอปหลัก<br>(Products, Cart, Accounts)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon" style="color:#db2777;"><i class="fas fa-qrcode"></i></div>
+        <div class="stat-number" style="color:#db2777;">QR</div>
+        <div class="stat-label">ระบบชำระเงิน<br>QR Code Payment</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CUSTOMER FLOW ===== -->
+  <div class="flow-section">
+    <div class="flow-section-title customer">
+      <i class="fas fa-shopping-bag"></i> ฝั่งลูกค้า &mdash; CUSTOMER FLOW
+    </div>
+    <div class="flow-grid">
+      <div class="flow-card">
+        <div class="flow-icon-wrap bg-purple">
+          <i class="fas fa-home"></i>
+          <span class="num-badge">1</span>
+        </div>
+        <h4>หน้าแรก (Home)</h4>
+        <p>แสดงโปรโมชันสินค้า<br>เข้าถึงสินค้าตามหมวดหมู่<br>สลับภาษา TH/EN</p>
+        <div class="mini-screen">
+          <img src="screenshots/01_home.png" alt="Home">
+        </div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-icon-wrap bg-blue">
+          <i class="fas fa-user-plus"></i>
+          <span class="num-badge">2</span>
+        </div>
+        <h4>สมัครสมาชิก / เข้าสู่ระบบ</h4>
+        <p>สมัครบัญชีผู้ใช้งาน<br>Login เพื่อใช้งานระบบ<br>Django Built-in Auth</p>
+        <div class="mini-screen">
+          <img src="screenshots/03_register.png" alt="Register">
+        </div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-icon-wrap bg-green">
+          <i class="fas fa-search"></i>
+          <span class="num-badge">3</span>
+        </div>
+        <h4>เลือกสินค้า (Product)</h4>
+        <p>ค้นหาตามชื่อ / แบรนด์<br>กรองตามหมวดหมู่<br>แสดงราคา + สต็อก</p>
+        <div class="mini-screen">
+          <img src="screenshots/02_products.png" alt="Products">
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-grid" style="margin-top: 6px;">
+      <div class="flow-card">
+        <div class="flow-icon-wrap bg-orange">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="num-badge">4</span>
+        </div>
+        <h4>ตะกร้าสินค้า (Cart)</h4>
+        <p>เพิ่ม / ลดจำนวน / ลบ<br>แสดงราคารวม<br>ตรวจสอบสต็อกคงเหลือ</p>
+        <div class="mini-screen">
+          <img src="screenshots/06_cart.png" alt="Cart">
+        </div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-icon-wrap bg-pink">
+          <i class="fas fa-qrcode"></i>
+          <span class="num-badge">5</span>
+        </div>
+        <h4>ชำระเงิน (Checkout)</h4>
+        <p>สแกน QR Code ชำระเงิน<br>ยืนยันการชำระเงิน<br>สร้าง Order + หักสต็อก</p>
+        <div class="mini-screen">
+          <img src="screenshots/07_checkout.png" alt="Checkout">
+        </div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-icon-wrap bg-teal">
+          <i class="fas fa-shipping-fast"></i>
+          <span class="num-badge">6</span>
+        </div>
+        <h4>ติดตามออเดอร์</h4>
+        <p>ดูคำสั่งซื้อทั้งหมด<br>ดูรายละเอียด + เลขพัสดุ<br>ตรวจสอบสถานะจัดส่ง</p>
+        <div class="mini-screen">
+          <img src="screenshots/09_my_orders.png" alt="My Orders">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== STATUS STRIP ===== -->
+  <div class="status-strip">
+    <div class="strip-label"><i class="fas fa-route"></i> สถานะออเดอร์:</div>
+    <span class="status-pill s1"><i class="fas fa-check-circle"></i> ชำระแล้ว</span>
+    <span class="strip-arrow"><i class="fas fa-chevron-right"></i></span>
+    <span class="status-pill s2"><i class="fas fa-box"></i> กำลังจัดเตรียม</span>
+    <span class="strip-arrow"><i class="fas fa-chevron-right"></i></span>
+    <span class="status-pill s3"><i class="fas fa-truck"></i> จัดส่งแล้ว</span>
+    <span class="strip-arrow"><i class="fas fa-chevron-right"></i></span>
+    <span class="status-pill s4"><i class="fas fa-flag-checkered"></i> จัดส่งสำเร็จ</span>
+  </div>
+
+  <!-- ===== HIGHLIGHT BAND ===== -->
+  <div class="highlight-band">
+    <div class="hl-block">
+      <div class="hl-icon"><i class="fas fa-language"></i></div>
+      <div class="hl-text">
+        <div class="big">100%</div>
+        <div class="desc">รองรับ 2 ภาษา TH/EN ทุกหน้า<br>สลับภาษาผ่าน Session</div>
+      </div>
+    </div>
+    <div class="hl-block">
+      <div class="hl-icon"><i class="fas fa-sync-alt"></i></div>
+      <div class="hl-text">
+        <div class="big">Real-time</div>
+        <div class="desc">อัปเดตสถานะออเดอร์<br>เชื่อมโยง Customer ↔ Admin</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN FLOW ===== -->
+  <div class="flow-section">
+    <div class="flow-section-title admin">
+      <i class="fas fa-shield-halved"></i> ฝั่งผู้ดูแลระบบ &mdash; ADMIN FLOW
+    </div>
+    <div class="flow-grid">
+      <div class="flow-card">
+        <div class="flow-icon-wrap bg-red">
+          <i class="fas fa-lock"></i>
+          <span class="num-badge">1</span>
+        </div>
+        <h4>Admin Login</h4>
+        <p>เข้าสู่ระบบผู้ดูแล<br>ตรวจสอบสิทธิ์ Superuser<br>Navbar ธีมสีเขียว</p>
+        <div class="mini-screen">
+          <img src="screenshots/10_admin_login.png" alt="Admin Login">
+        </div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-icon-wrap bg-emerald">
+          <i class="fas fa-box-open"></i>
+          <span class="num-badge">2</span>
+        </div>
+        <h4>จัดการสินค้า (CRUD)</h4>
+        <p>เพิ่ม / แก้ไข / ลบสินค้า<br>อัปโหลดรูป + กำหนดราคา<br>จัดหมวดหมู่ + สต็อก</p>
+        <div class="mini-screen">
+          <img src="screenshots/11_admin_dashboard.png" alt="Dashboard">
+        </div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-icon-wrap bg-amber">
+          <i class="fas fa-clipboard-list"></i>
+          <span class="num-badge">3</span>
+        </div>
+        <h4>จัดการออเดอร์</h4>
+        <p>ดู / อัปเดตสถานะออเดอร์<br>เพิ่มเลขพัสดุ (Tracking)<br>ตรวจสอบสต็อกสินค้า</p>
+        <div class="mini-screen">
+          <img src="screenshots/13_admin_orders.png" alt="Orders">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FEATURES BOTTOM ===== -->
+  <div class="features-bottom">
+    <h3><i class="fas fa-star"></i> KEY FEATURES ของระบบ</h3>
+    <div class="features-list">
+      <div class="feat-item"><i class="fas fa-check-circle"></i> ระบบสั่งซื้อออนไลน์ครบวงจร (Browse &rarr; Cart &rarr; Checkout &rarr; Track)</div>
+      <div class="feat-item"><i class="fas fa-check-circle"></i> ระบบชำระเงินด้วย QR Code (qrcode library)</div>
+      <div class="feat-item"><i class="fas fa-check-circle"></i> รองรับ 2 ภาษา TH/EN สลับผ่าน Session</div>
+      <div class="feat-item"><i class="fas fa-check-circle"></i> Admin จัดการสินค้า CRUD + อัปโหลดรูป (Pillow)</div>
+      <div class="feat-item"><i class="fas fa-check-circle"></i> ติดตามสถานะออเดอร์ + เลขพัสดุ Real-time</div>
+      <div class="feat-item"><i class="fas fa-check-circle"></i> ระบบแยกสิทธิ์ Customer / Admin (Superuser)</div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <div class="poster-footer">
+    <div class="tech-tags">
+      <span class="tech-tag"><i class="fab fa-python"></i> Django</span>
+      <span class="tech-tag"><i class="fas fa-database"></i> SQLite</span>
+      <span class="tech-tag"><i class="fab fa-bootstrap"></i> Bootstrap 5</span>
+      <span class="tech-tag"><i class="fas fa-image"></i> Pillow</span>
+      <span class="tech-tag"><i class="fas fa-qrcode"></i> qrcode</span>
+      <span class="tech-tag"><i class="fas fa-icons"></i> Font Awesome</span>
+    </div>
+    <div class="credit">GlowUp Cosmetics &copy; 2026</div>
+  </div>
+
+</div>
+
+</body>
+</html>

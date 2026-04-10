@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if product %}{{ t.form_edit_title }}{% else %}{{ t.form_add_title }}{% endif %}{% endblock %}
+
+{% block navbar %}
+<nav class="navbar navbar-expand-lg mb-4 navbar-admin">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'admin_dashboard' %}">
+            <i class="fas fa-shield-alt me-2"></i>GlowUp Admin
+        </a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="{% url 'admin_dashboard' %}"><i class="fas fa-cog me-1"></i>{{ t.nav_manage }}</a>
+            <a class="nav-link" href="{% url 'logout' %}"><i class="fas fa-sign-out-alt me-1"></i>{{ t.nav_logout }}</a>
+            <div class="lang-switch d-flex align-items-center ms-2">
+                <a href="{% url 'switch_language' 'th' %}" class="{% if lang == 'th' %}active{% endif %}" style="color:#3a5a3a;">TH</a>
+                <span style="color:#3a5a3a;">|</span>
+                <a href="{% url 'switch_language' 'en' %}" class="{% if lang == 'en' %}active{% endif %}" style="color:#3a5a3a;">EN</a>
+            </div>
+        </div>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card p-4">
+            <h3 class="mb-4">
+                {% if product %}<i class="fas fa-edit me-2 text-primary"></i>{{ t.form_edit_title }}
+                {% else %}<i class="fas fa-plus-circle me-2 text-success"></i>{{ t.form_add_title }}{% endif %}
+            </h3>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label fw-bold">{{ t.form_name }} *</label>
+                    <input type="text" name="name" class="form-control" required value="{{ product.name|default:'' }}">
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">{{ t.form_brand }} *</label>
+                        <input type="text" name="brand" class="form-control" required value="{{ product.brand|default:'' }}">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">{{ t.form_category }} *</label>
+                        <select name="category" class="form-select" required>
+                            <option value="">{{ t.form_category_select }}</option>
+                            {% for value, label in category_choices %}
+                            <option value="{{ value }}" {% if product.category == value %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">{{ t.form_description }}</label>
+                    <textarea name="description" class="form-control" rows="2">{{ product.description|default:'' }}</textarea>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">{{ t.form_price }} *</label>
+                        <input type="number" name="price" class="form-control" step="0.01" min="0" required value="{{ product.price|default:'' }}">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">{{ t.form_stock }} *</label>
+                        <input type="number" name="stock" class="form-control" min="0" required value="{{ product.stock|default:'0' }}">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">{{ t.form_image }}</label>
+                    {% if product.image %}
+                    <div class="mb-2"><img src="{{ product.image.url }}" width="100" style="border-radius:8px;"></div>
+                    {% endif %}
+                    <input type="file" name="image" class="form-control" accept="image/*">
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-pastel"><i class="fas fa-save me-1"></i>{{ t.btn_save }}</button>
+                    <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>{{ t.btn_back }}</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

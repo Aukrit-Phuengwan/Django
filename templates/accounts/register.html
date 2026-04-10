@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ t.register_title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card p-4">
+            <h3 class="text-center mb-4" style="color:#5a4a6a;"><i class="fas fa-user-plus me-2"></i>{{ t.register_title }}</h3>
+            {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label fw-bold">{{ t.username }}</label>
+                    <input type="text" name="username" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">{{ t.password }}</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">{{ t.confirm_password }}</label>
+                    <input type="password" name="password2" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-pastel w-100 mb-3"><i class="fas fa-user-plus me-1"></i>{{ t.btn_register }}</button>
+            </form>
+            <p class="text-center text-muted">{{ t.has_account }} <a href="{% url 'login' %}" style="color:#9a8ab8;">{{ t.btn_login }}</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
